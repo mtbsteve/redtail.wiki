@@ -1,7 +1,7 @@
 # Introduction
-This chapter describes step by step testing instructions for the TX2, drone, ROS, DNN models. Please carefully go through each step in order to ensure proper function. Ensure that the drone, the TX2 and all sensors are setup as described in the introduction. 
+This chapter describes step by step testing instructions for the TX2, drone, ROS, DNN models. Please carefully go through each step in order to ensure proper function. 
 
-Then validate that the drone flies properly in STABILIZE, LOITER and other flight modes. Test the flow sensor and Lidar sensor are working correctly in flight as described in the respective Arducopter wiki pages.
+Ensure that the drone, the TX2 and all sensors are setup as described in the introduction. Then validate that the drone flies properly in STABILIZE, LOITER and other flight modes. Test the flow sensor and Lidar sensor are working correctly in flight as described in the respective Arducopter wiki pages.
 
 # Testing of the Drone - TX2 Setup
 ## Testing of the ZED Camera Setup
@@ -16,7 +16,7 @@ To verify the correct apsync installation and operation, please follow the test 
 Open a terminal window on the TX2 and enter:
 ```
 export ROS_IP=10.0.1.128
-roslaunch zed_wrapper zed.launch`
+roslaunch zed_wrapper zed.launch
 ```
 Then open a terminal window on your host PC and run `rviz` in order to verify the communication between the two computers and the correct visualization of the different ZED image nodes. Make sure that you have set 
 ```
