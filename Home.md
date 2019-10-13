@@ -66,7 +66,9 @@ Alternatively, you can install the joystick support in a docker container as des
 > **Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
 
 # Modeling
-The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project. 
+The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project including [Trailnet, YOLO](https://github.com/NVIDIA-AI-IOT/redtail/wiki/ROS-Nodes#trailnet), and a few TensorRT stereo-DNNs for use with the ZED camera, including [NVTiny, NVsmall, resnet18 and resnet18_2D](https://github.com/NVIDIA-AI-IOT/redtail/tree/master/stereoDNN).
+
+Please see the original Nvidia Redteil repo for a more detailed description of the different models and instructions on how to train new models.
 
 # Testing
 It is usually a good idea to test your code in a simulator. Follow these steps to test....
