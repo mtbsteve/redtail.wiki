@@ -6,12 +6,12 @@ This wiki will not cover the build instructions and setup for a drone since this
 ## Prerequisites
 In order to rebuild the project, the following components are needed:
 - A Jetson TX2 and a small size carrier board, such as the Auvidia J120 to mount the TX2 on a drone
-- A drone with enough trust to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
+- A drone with enough thrust and size to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
 - A Pixhawk cube with Arducopter installed
 - Needed sensors: a px4flow sensor to navigate w/o GPS, a Lidar ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
 - A [ZED Stereo camera](https://www.stereolabs.com/zed/)
 - A joystick eg Logitech 710
-- A laptop running Ubuntu 16.4 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
+- A laptop running Ubuntu 16.04 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
 
 # Hardware Setup
 ## Jetson setup
@@ -24,7 +24,7 @@ Note: do not use the image file referenced in there since its outdated.
 To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
 
 ## Groundcontrol Station (GCS) Setup
-First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
+First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here.](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
 You need to set the following environment variables and add them to your `.bashrc`.
 
