@@ -20,6 +20,12 @@ Open a terminal window on the TX2 and enter:
 `roslaunch zed_wrapper zed.launch`
 
 Then open a terminal window on your host PC and run `rviz` in order to verify the communication between the two computers and the correct visualization of the different ZED image nodes. Make sure that you have set 
+```
+$ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync
+$ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use ifconfig
+```
+on the host PC as described also in the installation instructions. 
 
+### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
 
