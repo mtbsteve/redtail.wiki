@@ -21,7 +21,7 @@ The Arducopter wiki describes how to connect the Jetson with the Pixhawk [here](
 Note: do not use the image file referenced in there since its outdated.
 
 ## Redtail Installation on TX2
-To install Redtail, please follow the steps as described [here.](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
+To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
 
 ## Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
@@ -37,13 +37,13 @@ To test if the joystick is operating correctly with ROS: execute the following c
 
 Alternatively, you can install the joystick support in a docker container as described in the original N[vidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
 
-Note: It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
+**Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
 
-Modeling
+# Modeling
 The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project. 
 
-Testing
+# Testing
 It is usually a good idea to test your code in a simulator. Follow these steps to test....
 
-Flying
+# Flying
 Once the hardware and software setup steps are complete, it's time to take off! Follow these steps to fly the drone.
