@@ -8,7 +8,7 @@ In order to rebuild the project, the following components are needed:
 - A Jetson TX2 and a small size carrier board, such as the Auvidia J120 to mount the TX2 on a drone
 - A drone with enough thrust and size to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
 - A Pixhawk cube with Arducopter installed
-- Needed sensors: an [optical flow sensor](ttp://ardupilot.org/copter/docs/common-optical-flow-sensors-landingpage.html) to navigate w/o GPS, a [Lidar](http://ardupilot.org/copter/docs/common-rangefinder-landingpage.html) ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
+- Needed sensors: an [optical flow sensor](http://ardupilot.org/copter/docs/common-optical-flow-sensors-landingpage.html) to navigate w/o GPS, a [Lidar](http://ardupilot.org/copter/docs/common-rangefinder-landingpage.html) ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
 - A [ZED Stereo camera](https://www.stereolabs.com/zed/)
 - A joystick eg Logitech 710
 - A laptop running Ubuntu 16.04 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
