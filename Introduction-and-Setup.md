@@ -46,7 +46,7 @@ Address = 127.0.0.1
 Port = 14855
 ```
 ## Groundcontrol Station (GCS) Setup
-First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here.](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
+First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu). For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu).
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
 You need to set the following environment variables and add them to your `.bashrc`.
 ```
@@ -69,7 +69,7 @@ Alternatively, you can install the joystick support in a docker container as des
 # Modeling
 The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project including [Trailnet, YOLO](https://github.com/NVIDIA-AI-IOT/redtail/wiki/ROS-Nodes#trailnet), and a few TensorRT stereo-DNNs for use with the ZED camera, including [NVTiny, NVsmall, resnet18 and resnet18_2D](https://github.com/NVIDIA-AI-IOT/redtail/tree/master/stereoDNN).
 
-Please see the original Nvidia Redteil repo for a more detailed description of the different models and instructions on how to train new models.
+Please see the original Nvidia Redtail repo for a more detailed description of the different models and instructions on how to train new models.
 
 # Testing
 Thorough testing of the end2end setup is mandatory. Follow [these steps](https://github.com/mtbsteve/redtail/wiki/Testing-of-the-Installation). Before you start testing the code, please verify that your drone flies properly without the TX2 connected. Please refer to the Arducopter wiki on how to tune and maiden the copter. 
