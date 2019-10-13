@@ -28,6 +28,7 @@ First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Des
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
 You need to set the folowing environment variables and add them to your .bashrc
 `$ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync`
+
 `$ export ROS_IP=10.0.1.20 # enter here the IP of your host PC to find out, use ifconfig`
 
 Start the joystick node on the host PC:
