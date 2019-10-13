@@ -1,5 +1,5 @@
 # Introduction
-This project contains instructions, code and other artifacts to rebuild the Nvidia [Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki) project with a drone running the [Arducopter](http://ardupilot.org/copter/) flight stack and the latest Nvidia Jetpack 4.2.x on a TX2.
+This project contains instructions, code and other artifacts to rebuild the Nvidia [Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki) project with a drone running the [Arducopter](http://ardupilot.org/copter/) flight stack and the latest Nvidia Jetpack 4.2.x on a TX2. I am using a stereo camera as default since it provides a more sophisticated depth calculation compared to mono cameras as used in the original Redtail project.
 
 This wiki will not cover the build instructions and setup for a drone since this is covered in detail in the original Redtail [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup). Focus is on the changes made to make this project run on the Arducopter flightstack and on the Jetpack 4.2.x release.
 
