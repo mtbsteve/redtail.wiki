@@ -26,10 +26,11 @@ To install Redtail, please follow the steps as described [here](https://github.c
 ## Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
-You need to set the folowing environment variables and add them to your .bashrc
+You need to set the folowing environment variables and add them to your `.bashrc`.
+
 `$ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync`
 
-`$ export ROS_IP=10.0.1.20 # enter here the IP of your host PC to find out, use ifconfig`
+`$ export ROS_IP=10.0.1.**xxx** # enter here the IP of your host PC to find out, use ifconfig`
 
 Start the joystick node on the host PC:
 `rosrun joy joy_node _dev:=/dev/input/js0 & # check the correct address of your joystick with ls -l /dev/input`
