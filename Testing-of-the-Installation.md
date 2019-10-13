@@ -26,6 +26,8 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 ```
 on the host PC as described also in the installation instructions. 
 
+### Testing of the GSCAM Image node
+
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
-
+## Testing of the DNN nodes 
