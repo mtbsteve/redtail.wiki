@@ -14,11 +14,10 @@ To verify the correct apsync installation and operation, please follow the test 
 ## ROS Node Testing
 ### ZED ROS Image Node
 Open a terminal window on the TX2 and enter:
-
-`export ROS_IP=10.0.1.128`
-
-`roslaunch zed_wrapper zed.launch`
-
+```
+export ROS_IP=10.0.1.128
+roslaunch zed_wrapper zed.launch`
+```
 Then open a terminal window on your host PC and run `rviz` in order to verify the communication between the two computers and the correct visualization of the different ZED image nodes. Make sure that you have set 
 ```
 $ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync
@@ -27,6 +26,19 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 on the host PC as described also in the installation instructions. 
 
 ### Testing of the GSCAM Image node
+Start gscam as follows:
+```
+rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert"
+```
+Then start rviz in another terminal window of the TX2. Select the `/camera/image_raw` topic and you should get the unrectified  image of the left side ZED camera displayed. The camera node (gscam) publishes to the `/camera/image_raw` topic using the standard ROS Image message. This is the master source which provides information to other nodes like the TrailNet DNN, and obstacle avoidance.
+
+To test UDP streaming, try in a terminal window on the TX2:
+```
+gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert ! omxh264enc ! video/x-h264, stream-format=byte-stream ! h264parse ! rtph264pay ! udpsink host=10.0.1.111 port=5600
+```
+You should see the image of the left ZED camera being displayed in QGroundcontrol on your host PC.
+
+> Note: for an unknown reason to me, it is not possible to stream gscam via udp in this setup. To be further investigated.
 
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
