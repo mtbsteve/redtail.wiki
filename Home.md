@@ -9,7 +9,7 @@ In order to rebuild the project, the following components are needed:
 - A drone with enough trust to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
 - A Pixhawk cube with Arducopter installed
 - Needed sensors: a px4flow sensor to navigate w/o GPS, a Lidar ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
-- a ZED stereo camera
+- A [ZED Stereo camera](https://www.stereolabs.com/zed/)
 - A joystick eg Logitech 710
 - A laptop running Ubuntu 16.4 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
 
