@@ -72,7 +72,7 @@ The project's AI that enables autonomous navigation is based on a deep neural ne
 Please see the original Nvidia Redtail repo for a more detailed description of the different models and instructions on how to train new models.
 
 # Testing
-Thorough testing of the end2end setup is mandatory. Follow [these steps](https://github.com/mtbsteve/redtail/wiki/Testing-of-the-Installation). Before you start testing the code, please verify that your drone flies properly without the TX2 connected. Please refer to the Arducopter wiki on how to tune and maiden the copter. 
+Thorough testing of the end2end setup is mandatory before any real flight endeavors. Follow [these steps](https://github.com/mtbsteve/redtail/wiki/Testing-of-the-Installation). Before you start testing the code, please verify that your drone flies properly without the TX2 connected. Please refer to the Arducopter wiki on how to tune and maiden the copter. 
 
 # Flying
 Once the hardware and software setup steps are complete, it's time to take off! Follow these steps to fly the drone.
