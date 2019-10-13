@@ -8,7 +8,7 @@ In order to rebuild the project, the following components are needed:
 - A Jetson TX2 and a small size carrier board, such as the Auvidia J120 to mount the TX2 on a drone
 - A drone with enough thrust and size to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
 - A Pixhawk cube with Arducopter installed
-- Needed sensors: a px4flow sensor to navigate w/o GPS, a Lidar ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
+- Needed sensors: an [optical flow sensor](ttp://ardupilot.org/copter/docs/common-optical-flow-sensors-landingpage.html) to navigate w/o GPS, a [Lidar](http://ardupilot.org/copter/docs/common-rangefinder-landingpage.html) ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
 - A [ZED Stereo camera](https://www.stereolabs.com/zed/)
 - A joystick eg Logitech 710
 - A laptop running Ubuntu 16.04 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
@@ -22,6 +22,12 @@ The NVIDIA Jetson platform is used to run most of the components, such as DNN in
 The Arducopter wiki describes how to connect the Jetson with the Pixhawk [here](http://ardupilot.org/dev/docs/companion-computer-nvidia-tx2.html)
 Note: do not use the image file referenced in there since its outdated.
 
+apsync creates a WiFi access point with both SSID and password set as `ardupilot` on the TX2. Instead of using the bulky wifi antennas supplied with the TX2 development board, you may add a small WiFi antenna to your Jetson board, such as a [ Taoglas Limited FXP522.A.07.A.001 dual channel 3dBi](https://www.digikey.ca/product-detail/en/taoglas-limited/FXP522.A.07.A.001/931-1370-ND/5120270) antenna which is very small and can lay flat on one part of your drone's surface and also is powerful enough to be able to connect to Jetson module using WiFi from several meters away.
+
+Connect to this WiFi access point using a computer you can SSH to Jetson module from. Apsync creates an `apysync` username for Jetson and sets it as it's default login, asking you to set the password for this account during installation. It also sets the default IP address of the module to `10.0.1.128` static address. You can either use the IP address to SSH to the module or add `apsync 10.0.1.128` to your known hosts in `/etc/hosts` and use the hostname for SSH:
+```bash
+$ ssh apysync@10.0.1.128
+```
 If you are using a Tarot frame, this repo contains the 3D CAD files to build a one-axis gimbal for the ZED Stereo camera.
 
 ## Redtail Installation on TX2
