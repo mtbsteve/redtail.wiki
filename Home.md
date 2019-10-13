@@ -25,17 +25,17 @@ To install Redtail, please follow the steps as described [here](https://github.c
 
 ## Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
-Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here.](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
+Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
 You need to set the folowing environment variables and add them to your .bashrc
 `$ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync`
 `$ export ROS_IP=10.0.1.20 # enter here the IP of your host PC to find out, use ifconfig`
 
 Start the joystick node on the host PC:
 `rosrun joy joy_node _dev:=/dev/input/js0 & # check the correct address of your joystick with ls -l /dev/input`
-To test if the joystick is operating correctly with ROS: execute the following command in a termial window on the TX2:
+To test if the joystick is operating correctly with ROS: execute the following command in a terminal window on the TX2:
 `rostopic echo /joy`
 
-Alternatively, you can install the joystick support in a docker container as described in the original N[vidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
+Alternatively, you can install the joystick support in a docker container as described in the original [Nvidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
 
 **Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
 
