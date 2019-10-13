@@ -35,7 +35,11 @@ You need to set the following environment variables and add them to your `.bashr
 
 Start the joystick node on the host PC:
 `rosrun joy joy_node _dev:=/dev/input/js0 & # check the correct address of your joystick with ls -l /dev/input`
-To test if the joystick is operating correctly with ROS: execute the following command in a terminal window on the TX2:
+
+To test if the joystick is operating correctly with ROS and communicating with the ROS master on the TX2: execute the following commands in a terminal window on the TX2:
+
+`roscore &`
+
 `rostopic echo /joy`
 
 Alternatively, you can install the joystick support in a docker container as described in the original [Nvidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
