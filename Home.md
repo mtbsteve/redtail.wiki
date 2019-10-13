@@ -27,6 +27,15 @@ If you are using a Tarot frame, this repo contains the 3D CAD files to build a o
 ## Redtail Installation on TX2
 To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
 
+This shell script downloads and installs all the dependencies as well as building the code for this project. Make sure that the apsync wifi access point is set up and the Jetson module has internet access through LAN cable connected to the J120 board. The script needs a small interaction such as accepting the licences and entering super user's password for installing dependencies such as ROS. This script installs all the dependencies, clones a copy of this repository, creates a Catkin workspace in `~/catkin_ws` using Python Catkin tools and build all the required codes.
+
+In order to communicate to mavlink through mavros, make sure you have opened a UDP port in your mavlink-router. Edit `~/start_mavlink-router/mavlink-router.conf` and add the following lines at the end:
+```
+[UdpEndpoint to_ros]
+Mode = Normal
+Address = 127.0.0.1
+Port = 14855
+```
 ## Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here.](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
