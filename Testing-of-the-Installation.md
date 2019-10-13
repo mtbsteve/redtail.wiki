@@ -4,4 +4,22 @@ This chapter describes step by step testing instructions for the TX2, drone, ROS
 Then validate that the drone flies properly in STABILIZE, LOITER and other flight modes. Test the flow sensor and Lidar sensor are working correctly in flight as described in the respective Arducopter wiki pages.
 
 # Testing of the Drone - TX2 Setup
+## Testing of the ZED Camera Setup
+Connect the ZED to the USB3 port. Run the tests as described in the Stereolabs [installation](https://www.stereolabs.com/docs/getting-started/) guide.
+When the examples run fine, proceed with testing the ZED ROS wrapper as described [here](https://www.stereolabs.com/docs/ros/). The ZED ROS wrapper should be already installed if you followed the Redtail setup script as described on the first page of this wiki.
+
+## Verify apsync Installation
+To verify the correct apsync installation and operation, please follow the test script [here].(https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP42/Ubuntu/TX2-testing.txt). Then proceed to the next step.
+
+## ROS Node Testing
+### ZED ROS Image Node
+Open a terminal window on the TX2 and enter:
+
+`export ROS_IP=10.0.1.128`
+
+`roslaunch zed_wrapper zed.launch`
+
+Then open a terminal window on your host PC and run `rviz` in order to verify the communication between the two computers and the correct visualization of the different ZED image nodes. Make sure that you have set 
+
+
 
