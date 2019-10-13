@@ -13,6 +13,8 @@ In order to rebuild the project, the following components are needed:
 - A joystick eg Logitech 710
 - A laptop running Ubuntu 16.04 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
 
+> Note: I have attached a 3,6mm lens to my PX4FLOW sensor as described in the original [Nvidia Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-Optional-PX4Flow-Build)  since this is providing very good results when flying in FLOWHOLD mode. Other than described in the Nvidia Redtail wiki, you need to install [this](https://github.com/mtbsteve/px4flow) firmware on the PX4FLOW sensor to run it with Arducopter.
+
 # Setup of the TX2, ZED and Host PC
 ## Jetson setup
 The NVIDIA Jetson platform is used to run most of the components, such as DNN inference, the controller, and video streaming. Install Jetpack 4.2.x by using the Nvidia SDKmanager. If you are using the Auvidea J120 breakout board, you need to apply some kernel patches as described [here](https://github.com/mtbsteve/redtail/tree/master/tools/install/j120_TX2_Jetpack%204.2.2_patch)
