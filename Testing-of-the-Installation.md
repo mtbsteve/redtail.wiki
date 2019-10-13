@@ -9,7 +9,7 @@ Connect the ZED to the USB3 port. Run the tests as described in the Stereolabs [
 When the examples run fine, proceed with testing the ZED ROS wrapper as described [here](https://www.stereolabs.com/docs/ros/). The ZED ROS wrapper should be already installed if you followed the Redtail setup script as described on the first page of this wiki.
 
 ## Verify apsync Installation
-To verify the correct apsync installation and operation, please follow the test script [here].(https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP42/Ubuntu/TX2-testing.txt). Then proceed to the next step.
+To verify the correct apsync installation and operation, please follow the test script [here](https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP42/Ubuntu/TX2-testing.txt). Then proceed to the next step.
 
 ## ROS Node Testing
 ### ZED ROS Image Node
