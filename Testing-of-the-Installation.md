@@ -25,7 +25,7 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 ```
 on the host PC as described also in the installation instructions. 
 
-### Testing of the GSCAM Image node
+### Testing of the GSCAM Image node with ZED
 Start gscam as follows:
 ```
 rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert"
@@ -38,7 +38,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, width=3840, height=1080
 ```
 You should see the image of the left ZED camera being displayed in QGroundcontrol on your host PC.
 
-> Note: for an unknown reason to me, it is not possible to stream gscam via udp in this setup. To be further investigated.
+> Note: for an unknown reason to me, it is not possible to stream gscam via udp in this setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. To be further investigated. 
 
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
