@@ -1,7 +1,7 @@
 # Introduction
 This project contains instructions, code and other artifacts to rebuild the Nvidia [Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki) project with a drone running the [Arducopter](http://ardupilot.org/copter/) flight stack and the latest Nvidia Jetpack 4.2.x on a TX2.
 
-This wiki will not cover the build instructions and setup for a drone since this is covered in detail in the original Redtail [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup). Focus is on the changes made in torder to make this project run on the Arducopter flightstack and on the Jetpack 4.2.x release.
+This wiki will not cover the build instructions and setup for a drone since this is covered in detail in the original Redtail [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup). Focus is on the changes made to make this project run on the Arducopter flightstack and on the Jetpack 4.2.x release.
 
 ## Prerequisites
 In order to rebuild the project, the following components are needed:
@@ -23,7 +23,6 @@ The Arducopter wiki describes how to connect the Jetson with the Pixhawk [here](
 Note: do not use the image file referenced in there since its outdated.
 
 If you are using a Tarot frame, this repo contains the 3D CAD files to build a one-axis gimbal for the ZED Stereo camera.
-
 
 ## Redtail Installation on TX2
 To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
