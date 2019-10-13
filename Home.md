@@ -1,0 +1,49 @@
+# Introduction
+This project contains instructions, code and other artifacts to rebuild the Nvidia [Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki) project with a drone running the [Arducopter](http://ardupilot.org/copter/) flight stack and the latest Nvidia Jetpack 4.2.x on a TX2.
+
+This wiki will not cover the build instructions and setup for a drone since this is covered in detail in the original Redtail [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup). In addition the this, this repo contains the 3D CAD files to build a one-axis gimbal for the ZED Stereo camera.
+
+## Prerequisites
+In order to rebuild the project, the following components are needed:
+- A Jetson TX2 and a small size carrier board, such as the Auvidia J120 to mount the TX2 on a drone
+- A drone with enough trust to carry all the needed hardware components, eg a [Tarot 650 frame](https://www.amazon.com/Tarot-TL65B01-Aircraft-Quadcopter-Helicopter/dp/B00O0NGT8A)
+- A Pixhawk cube with Arducopter installed
+- Needed sensors: a px4flow sensor to navigate w/o GPS, a Lidar ground distance sensor. I am using the original PX4Flow along with a Garmin LidarLite.
+- a ZED stereo camera
+- A joystick eg Logitech 710
+- A laptop running Ubuntu 16.4 or 18.04 is a convenient way to run GCS software like [QGroundcontrol](http://qgroundcontrol.com/) as well to control the drone using a Joystick.
+
+# Hardware Setup
+## Jetson setup
+The NVIDIA Jetson platform is used to run most of the components, such as DNN inference, the controller, and video streaming. Install Jetpack 4.2.x by using the Nvidia SDKmanager. If you are using the Auvidea J120 breakout board, you need to apply some kernel patches as described [here](https://github.com/mtbsteve/redtail/tree/master/tools/install/j120_TX2_Jetpack%204.2.2_patch)
+Next, you need to have **apsync** installed in order to have all drone communication set up correctly. Code and instructions can be found [here](https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP42/Ubuntu/1_create_base_image_tx2_JP42.txt)
+The Arducopter wiki describes how to connect the Jetson with the Pixhawk [here](http://ardupilot.org/dev/docs/companion-computer-nvidia-tx2.html)
+Note: do not use the image file referenced in there since its outdated.
+
+## Redtail Installation on TX2
+To install Redtail, please follow the steps as described [here.](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
+
+## Groundcontrol Station (GCS) Setup
+First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu) For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu)
+Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here.](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
+You need to set the folowing environment variables and add them to your .bashrc
+`$ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync`
+`$ export ROS_IP=10.0.1.20 # enter here the IP of your host PC to find out, use ifconfig`
+
+Start the joystick node on the host PC:
+`rosrun joy joy_node _dev:=/dev/input/js0 & # check the correct address of your joystick with ls -l /dev/input`
+To test if the joystick is operating correctly with ROS: execute the following command in a termial window on the TX2:
+`rostopic echo /joy`
+
+Alternatively, you can install the joystick support in a docker container as described in the original N[vidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
+
+Note: It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
+
+Modeling
+The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project. 
+
+Testing
+It is usually a good idea to test your code in a simulator. Follow these steps to test....
+
+Flying
+Once the hardware and software setup steps are complete, it's time to take off! Follow these steps to fly the drone.
