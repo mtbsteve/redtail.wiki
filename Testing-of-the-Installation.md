@@ -57,10 +57,8 @@ And example of publishing the same image repeatedly at 30 frames/sec:
 Run `rviz` and select `/camera/image_raw` topic to test the output in rviz.
 
 ### Trailnet
-This node publishes output of the DNN (e.g. softmax layer) using standard Image message.
-
-For 1D output like that of the softmax layer, the dimensions of the published image are 1x1xC where C is the size of the layer (e.g. 6 for the TrailNet out layer or 1000 for ImageNet's softmax layer).
-The encoding field of the message is in the following format: 32FCXXX where XXX is equal to number of channels. For example, for TrailNet: 32FC6, for ImageNet: 32FC1000. 32 means 32-bit and F means float. See the ROS documentation for more details. The data field contains the output of the DNN in byte array representation so it should be cast to a 32-bit float type. The default topic name is /trails_dnn/network/output but it can be changed using launch file or command line. To test, run:
+This node publishes output of the DNN (e.g. softmax layer) using standard Image message. For 1D output like that of the softmax layer, the dimensions of the published image are 1x1xC where C is the size of the layer (e.g. 6 for the TrailNet out layer or 1000 for ImageNet's softmax layer).
+The encoding field of the message is in the following format: 32FCXXX where XXX is equal to number of channels. For example, for TrailNet: 32FC6, for ImageNet: 32FC1000. 32 means 32-bit and F means float. See the ROS documentation for more details. The data field contains the output of the DNN in byte array representation so it should be cast to a 32-bit float type. The default topic name is /trails_dnn/network/output but it can be changed using launch file or command line. To test, run the image_pub node as described above, then enter:
 
 `rosrun caffe_ros caffe_ros_node __name:=trails_dnn _prototxt_path:=/home/apsync/redtail/models/pretrained/TrailNet_SResNet-18.prototxt _model_path:=/home/apsync/redtail/models/pretrained/TrailNet_SResNet-18.caffemodel _output_layer:=out`
 
@@ -81,5 +79,36 @@ encoding: "32FC6"
 is_bigendian: 0
 step: 24
 data: [0, 64, 44, 61, 0, 224, 116, 63, 0, 32, 177, 58, 0, 224, 253, 62, 0, 224, 190, 62, 0, 128, 6, 62]
+```
+
+### YOLO
+In case the node is launched with `post_proc:=YOLO` argument, then a special YOLO post-processing is applied. In such case, the node publishes output of the DNN using standard Image message in a certain format: the output is a 2D, single-channel "image" that has the following format: WxHx1 (so encoding == 32FC1) where W is fixed and equals 6, and H is equal to the number of detected objects. For example, if the DNN has detected 2 objects, then the output is 6x2 image. For each detected object, the 6 values are the following:
+```
+0  : label (class) of the detected object (e.g. person or a dog).
+1  : probability of this object.
+2,3: x and y coordinates of the top left corner of the object in image coordinates.
+4,5: width and height of the object in image coordinates.
+```
+To test both Trailnet and YOLO processing, run:
+
+`roslaunch caffe_ros ap_zed_gscam_trailnet_yolo_robot.launch`
+
+This launchfile will use the gscam node as camera input as described above. Test the output with: 
+`rostopic echo /object_dnn/network/output`
+
+You should see something like:
+```
+header: 
+  seq: 291
+  stamp: 
+    secs: 1571064395
+    nsecs: 763886929
+  frame_id: "/camera_link"
+height: 2
+width: 6
+encoding: "32FC1"
+is_bigendian: 0
+step: 24
+data: [0, 0, 96, 65, 192, 22, 123, 63, 0, 0, 186, 66, 0, 128, 168, 67, 0, 32, 148, 68, 0, 128, 57, 68, 0, 0, 152, 65, 176, 105, 250, 62, 0, 192, 171, 68, 0, 128, 232, 67, 0, 0, 210, 67, 0, 0, 188, 67]
 ```
 
