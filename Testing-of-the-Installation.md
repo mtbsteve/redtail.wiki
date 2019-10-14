@@ -43,3 +43,43 @@ You should see the image of the left ZED camera being displayed in QGroundcontro
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
 ## Testing of the DNN nodes 
+### Image Pub Node
+This is a test node which can be used instead of a real camera attached. There is one mandatory parameter, `img_path`, which specifies the path to an image or video file. This node supports setting custom frame rates as well as repeating an image indefinitely. The default topic is `/camera/image_raw` which can be changed using the camera_topic parameter.
+
+An example of publishing frames from the video file using the file's native frame rate:
+
+`rosrun image_pub image_pub_node _img_path:=/data/videos/mytestvideo.mp4`
+
+And example of publishing the same image repeatedly at 30 frames/sec:
+
+`rosrun image_pub image_pub_node _img_path:=/home/apsync/redtail/ros/packages/caffe_ros/tests/data/rot_c.jpg _pub_rate:=30 _repeat:=true`
+
+Run `rviz` and select `/camera/image_raw` topic to test the output in rviz.
+
+### Trailnet
+This node publishes output of the DNN (e.g. softmax layer) using standard Image message.
+
+For 1D output like that of the softmax layer, the dimensions of the published image are 1x1xC where C is the size of the layer (e.g. 6 for the TrailNet out layer or 1000 for ImageNet's softmax layer).
+The encoding field of the message is in the following format: 32FCXXX where XXX is equal to number of channels. For example, for TrailNet: 32FC6, for ImageNet: 32FC1000. 32 means 32-bit and F means float. See the ROS documentation for more details. The data field contains the output of the DNN in byte array representation so it should be cast to a 32-bit float type. The default topic name is /trails_dnn/network/output but it can be changed using launch file or command line. To test, run:
+
+`rosrun caffe_ros caffe_ros_node __name:=trails_dnn _prototxt_path:=/home/apsync/redtail/models/pretrained/TrailNet_SResNet-18.prototxt _model_path:=/home/apsync/redtail/models/pretrained/TrailNet_SResNet-18.caffemodel _output_layer:=out`
+
+Test the output with: 
+`rostopic echo /trails_dnn/network/output`
+
+You should see something like:
+```
+header: 
+  seq: 6031
+  stamp: 
+    secs: 1571062985
+    nsecs:    296575
+  frame_id: ''
+height: 1
+width: 1
+encoding: "32FC6"
+is_bigendian: 0
+step: 24
+data: [0, 64, 44, 61, 0, 224, 116, 63, 0, 32, 177, 58, 0, 224, 253, 62, 0, 224, 190, 62, 0, 128, 6, 62]
+```
+
