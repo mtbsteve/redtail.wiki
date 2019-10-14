@@ -23,7 +23,7 @@ Then open a terminal window on your host PC as well as on the TX2 and run `rviz`
 $ export ROS_MASTER_URI=http://10.0.1.128:11311 #the TX2 IP address should be 10.0.1.128 if you are using apsync
 $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use ifconfig
 ```
-on the host PC as described also in the installation instructions. 
+on the host PC as described also in the installation instructions. Select different zed image nodes. Also, activate the zed_node/pose and verify that the direction of the ZED camera is displayed correctly in the rviz main window.
 
 ### Testing of the GSCAM Image node with ZED
 Start gscam as follows:
