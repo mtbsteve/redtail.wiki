@@ -111,4 +111,10 @@ is_bigendian: 0
 step: 24
 data: [0, 0, 96, 65, 192, 22, 123, 63, 0, 0, 186, 66, 0, 128, 168, 67, 0, 32, 148, 68, 0, 128, 57, 68, 0, 0, 152, 65, 176, 105, 250, 62, 0, 192, 171, 68, 0, 128, 232, 67, 0, 0, 210, 67, 0, 0, 188, 67]
 ```
+You may also try trailnet on the gscam node: 
 
+`rostopic echo /trails_dnn/network/output`
+
+The output should be similar to the trailnet test section above but the values should change when you move the camera.
+
+### stereoDNN Node
