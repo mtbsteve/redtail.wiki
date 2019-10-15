@@ -126,8 +126,7 @@ The output should be similar to the trailnet test section above but the values s
 ### stereoDNN Node
 While caffe_ros is expecting a monocular camera input, the stereoDNN node allows the processing of stereographic images for depth sensing. As a first step, test whether the different DNN models are working correctly. 
 
-Building inference code
-The inference static library nvstereo_inference located at ./lib/ contains implementation of TensorRT plugins requrired to run Stereo DNN. A sample application located at ./sample_app/ provides example of library usage. The library, sample application and tests should have been built already with the Redtail install script. If not, please follow the steps as described in the original Nvidia Redtail [description](https://github.com/NVIDIA-AI-IOT/redtail/tree/master/stereoDNN).
+Building inference code: The inference static library nvstereo_inference located at ./lib/ contains implementation of TensorRT plugins requrired to run Stereo DNN. A sample application located at ./sample_app/ provides example of library usage. The library, sample application and tests should have been built already with the Redtail install script. If not, please follow the steps as described in the original Nvidia Redtail [description](https://github.com/NVIDIA-AI-IOT/redtail/tree/master/stereoDNN).
 
 First test to make sure everything is working as expected:
 
@@ -135,10 +134,21 @@ First test to make sure everything is working as expected:
 
 All tests should pass (obviously). Then run the sample application for the NVsmall, NVtiny, Resnet18, and Resnet18-2D models:
 
-`./bin/nvstereo_sample_app_debug nvstiny 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin`
+`./bin/nvstereo_sample_app_debug nvtiny 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin`
 
-`./bin/nvstereo_sample_app_debug nvtiny 1025 321 ./models/NVSmall/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin`
+`./bin/nvstereo_sample_app_debug nvsmall 1025 321 ./models/NVSmall/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin`
 
 `./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin`
 
-> Note: the resnet18 model results in a memory overflow likely because of an incompatibility in the TRT 5 version compared to TRT 4 as used in the original Redtail code.
+> **Note:** the resnet18 model results in a memory overflow likely because of an incompatibility in the TRT 5 version compared to TRT 4 as used in the original Redtail code.
+
+The test app takes 8 parameters:
+
+* model type (nvsmall or resnet18)
+* dimensions of the image (width and height - must be equal to dimensions of network input)
+* path to weights file created by model builder script
+* 2 images, left and right (e.g. PNG files)
+* path to output file, the app will create 2 files: binary and PNG
+* [optional] data type (fp32 or fp16). Note that FP16 implementation in cuDNN is currently not optimized for 3D convolutions so results might be worse than FP32.
+
+We recommend running debug version first to make sure all asserts in the code are enabled.
