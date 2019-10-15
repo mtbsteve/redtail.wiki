@@ -4,6 +4,12 @@ Prerequisite is to have the Stereolabs SDK installed on your TX2. Therefore foll
 
 This project comes along with the 3D parts needed to build a simple 1-axis [gimbal](https://github.com/mtbsteve/redtail/tree/master/tools/platforms/ZED_Gimbal). One axis is sufficient to level the camera around the nick-axis. We do not need the roll or yaw axis stabilization since we won't create cinema-grade footage anyway and we do want to keep the weight as low as possible.
 
+For a high performance operation of the DNNs, it is suggested to run the ZED in VGA mode. Therefore, edit the file:
+
+`vi $CATKIN_WS/src/zed-ros-wrapper/zed_wrapper/params/common.yaml`
+
+and set the `resolution` parameter to 3.
+
 # Jetson setup
 The NVIDIA Jetson platform is used to run most of the components, such as DNN inference, the controller, and video streaming. Install Jetpack 4.2.x by using the Nvidia SDKmanager. If you are using the Auvidea J120 breakout board, you need to apply some kernel patches as described [here](https://github.com/mtbsteve/redtail/tree/master/tools/install/j120_TX2_Jetpack%204.2.2_patch)
 
