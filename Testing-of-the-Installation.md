@@ -89,11 +89,15 @@ In case the node is launched with `post_proc:=YOLO` argument, then a special YOL
 2,3: x and y coordinates of the top left corner of the object in image coordinates.
 4,5: width and height of the object in image coordinates.
 ```
-To test both Trailnet and YOLO processing, run:
+To test both Trailnet and YOLO processing with a camera connected via a gscam node, run:
 
 `roslaunch caffe_ros ap_zed_gscam_trailnet_yolo_robot.launch`
 
-This launchfile will use the gscam node as camera input as described above. Test the output with: 
+If you are running the ZED camera with the zed-ros-wrapper (recommended), then use the following launch file:
+
+`roslaunch caffe_ros ap_zed_ros_trailnet_yolo_robot.launch`
+
+Test the output with: 
 `rostopic echo /object_dnn/network/output`
 
 You should see something like:
@@ -111,7 +115,7 @@ is_bigendian: 0
 step: 24
 data: [0, 0, 96, 65, 192, 22, 123, 63, 0, 0, 186, 66, 0, 128, 168, 67, 0, 32, 148, 68, 0, 128, 57, 68, 0, 0, 152, 65, 176, 105, 250, 62, 0, 192, 171, 68, 0, 128, 232, 67, 0, 0, 210, 67, 0, 0, 188, 67]
 ```
-You may also try trailnet on the gscam node: 
+You may also try trailnet on the gscam node or zed-ros-wrapper node: 
 
 `rostopic echo /trails_dnn/network/output`
 
