@@ -57,6 +57,8 @@ And example of publishing the same image repeatedly at 30 frames/sec:
 Run `rviz` and select `/camera/image_raw` topic to test the output in rviz.
 
 ### Trailnet
+When you are running the Trailnet DNN for the first time, it takes a while to for the model to be compiled and loaded. The compiled model will be cached so it's just first-time delay only. Running this, the camera should stream the image on /camera/image_raw ROS topic, caffe_ros node will subscribe to this topic and use the images to select a turning angle for drone using TrailNet.
+
 This node publishes output of the DNN (e.g. softmax layer) using standard Image message. For 1D output like that of the softmax layer, the dimensions of the published image are 1x1xC where C is the size of the layer (e.g. 6 for the TrailNet out layer or 1000 for ImageNet's softmax layer).
 The encoding field of the message is in the following format: 32FCXXX where XXX is equal to number of channels. For example, for TrailNet: 32FC6, for ImageNet: 32FC1000. 32 means 32-bit and F means float. See the ROS documentation for more details. The data field contains the output of the DNN in byte array representation so it should be cast to a 32-bit float type. The default topic name is /trails_dnn/network/output but it can be changed using launch file or command line. To test, run the image_pub node as described above, then enter:
 
