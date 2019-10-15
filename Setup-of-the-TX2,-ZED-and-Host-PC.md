@@ -4,7 +4,7 @@ Prerequisite is to have the Stereolabs SDK installed on your TX2. Therefore foll
 
 This project comes along with the 3D parts needed to build a simple 1-axis [gimbal](https://github.com/mtbsteve/redtail/tree/master/tools/platforms/ZED_Gimbal). One axis is sufficient to level the camera around the nick-axis. We do not need the roll or yaw axis stabilization since we won't create cinema-grade footage anyway and we do want to keep the weight as low as possible.
 
-For a high performance operation of the DNNs, it is suggested to run the ZED in VGA mode. Therefore, edit the file:
+For a high performance operation of the DNNs, it is suggested to run the ZED in VGA mode once you have the ZED ROS Wrapper installed (see below). Therefore, edit the file:
 
 `vi $CATKIN_WS/src/zed-ros-wrapper/zed_wrapper/params/common.yaml`
 
@@ -31,6 +31,8 @@ If you are using a Tarot frame, this repo contains the 3D CAD files to build a o
 To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
 
 This shell script downloads and installs all the dependencies as well as building the code for this project. Make sure that the apsync wifi access point is set up and the Jetson module has internet access through LAN cable connected to the J120 board. The script needs a small interaction such as accepting the licences and entering super user's password for installing dependencies such as ROS. This script installs all the dependencies, clones a copy of this repository, creates a Catkin workspace in `~/catkin_ws` using Python Catkin tools and build all the required codes.
+
+The script installs also the ZED ROS wrapper code.
 
 In order to communicate to mavlink through mavros, make sure you have opened a UDP port in your mavlink-router. Edit `~/start_mavlink-router/mavlink-router.conf` and add the following lines at the end:
 ```
