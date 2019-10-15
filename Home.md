@@ -16,8 +16,8 @@ In order to rebuild the project, the following components are needed:
 > Note: I have attached a 3,6mm lens to my PX4FLOW sensor as described in the original [Nvidia Redtail](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-Optional-PX4Flow-Build)  since this is providing very good results when flying in FLOWHOLD mode. Other than described in the Nvidia Redtail wiki, you need to install [this](https://github.com/mtbsteve/px4flow) firmware on the PX4FLOW sensor to run it with Arducopter.
 
 # Setup of the TX2, ZED and Host PC
-In this chapter, we describe the necessary steps to set up the software stack on the TX2. 
-For the drone hardware configuration, please refer to the original Nvidia Redtail project wiki, which explains in detail the wiring and configuration of the sensors. Before you begin with the TX2 configuration and setup, you should have your drone built, and flight-tested.
+In [this chapter](https://github.com/mtbsteve/redtail/wiki/Setup-of-the-TX2,-ZED-and-Host-PC), we describe the necessary steps to set up the software stack on the TX2. 
+For the drone hardware configuration, please refer to the original Nvidia Redtail project [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup), which explains in detail the wiring and configuration of the sensors. Before you begin with the TX2 configuration and setup, you should have your drone built, and thoroughly flight-tested.
 
 # Modeling
 The project's AI that enables autonomous navigation is based on a deep neural network (DNN) which can be trained from scratch using publicly available data. A few pre-trained DNNs are also available as a part of this project including [Trailnet, YOLO](https://github.com/NVIDIA-AI-IOT/redtail/wiki/ROS-Nodes#trailnet), and a few TensorRT stereo-DNNs for use with the ZED camera, including [NVTiny, NVsmall, resnet18 and resnet18_2D](https://github.com/NVIDIA-AI-IOT/redtail/tree/master/stereoDNN).
