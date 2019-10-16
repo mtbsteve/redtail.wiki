@@ -156,6 +156,6 @@ Next, we will test the stereo_dnn_ros node to run the DNN with the ZED camera:
 
 then run rviz in another terminal and select the stereo_dnn_ros/network/output topic in an image view. As a result, you should see the depth map calculated form the stereo images being displayed.
 
-
+![Depth map from the stereoDNN network in rviz](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-16%2015-57-45.png)
 
 
