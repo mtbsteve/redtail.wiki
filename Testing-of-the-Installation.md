@@ -136,10 +136,13 @@ All tests should pass (obviously). Then run the sample application for the NVtin
 ```
 ./bin/nvstereo_sample_app_debug nvsmall 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
 
-./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
+./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights_fp16.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin fp16
+
+./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin fp32
 ```
 
 > **Note:** the nvsmall and resnet18 model result in a memory overflow likely because of an incompatibility in the TRT 5 version compared to TRT 4 as used in the original Redtail code.
+Resnet18_2D fp16 has the highest performance and is therefore being used in the stereo_dnn_ros node.
 
 The test app takes 8 parameters:
 
@@ -150,7 +153,7 @@ The test app takes 8 parameters:
 * path to output file, the app will create 2 files: binary and PNG
 * [optional] data type (fp32 or fp16)
 
-Next, we will test the stereo_dnn_ros node to run the DNN with the ZED camera:
+Next, we will test the stereo_dnn_ros node to run the Resnet18_2D DNN with fp16 along with the ZED camera:
 
 `roslaunch stereo_dnn_ros ap_zed.launch`
 
