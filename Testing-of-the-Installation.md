@@ -132,14 +132,14 @@ First test to make sure everything is working as expected:
 
 `./bin/nvstereo_tests_debug ./tests/data`
 
-All tests should pass (obviously). Then run the sample application for the NVsmall, NVtiny, Resnet18, and Resnet18-2D models:
+All tests should pass (obviously). Then run the sample application for the NVtiny, and Resnet18-2D models:
 ```
 ./bin/nvstereo_sample_app_debug nvsmall 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
 
 ./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
 ```
 
-> **Note:** the resnet18 model results in a memory overflow likely because of an incompatibility in the TRT 5 version compared to TRT 4 as used in the original Redtail code.
+> **Note:** the nvsmall and resnet18 model result in a memory overflow likely because of an incompatibility in the TRT 5 version compared to TRT 4 as used in the original Redtail code.
 
 The test app takes 8 parameters:
 
@@ -148,6 +148,14 @@ The test app takes 8 parameters:
 * path to weights file created by model builder script
 * 2 images, left and right (e.g. PNG files)
 * path to output file, the app will create 2 files: binary and PNG
-* [optional] data type (fp32 or fp16). Note that FP16 implementation in cuDNN is currently not optimized for 3D convolutions so results might be worse than FP32.
+* [optional] data type (fp32 or fp16)
 
-We recommend running debug version first to make sure all asserts in the code are enabled.
+Next, we will test the stereo_dnn_ros node to run the DNN with the ZED camera:
+
+`roslaunch stereo_dnn_ros ap_zed.launch`
+
+then run rviz in another terminal and select the stereo_dnn_ros/network/output topic in an image view. As a result, you should see the depth map calculated form the stereo images being displayed.
+
+
+
+
