@@ -153,11 +153,13 @@ The test app takes 8 parameters:
 * path to output file, the app will create 2 files: binary and PNG
 * [optional] data type (fp32 or fp16)
 
-Next, we will test the stereo_dnn_ros node to run the Resnet18_2D DNN with fp16 along with the ZED camera:
-
-`roslaunch stereo_dnn_ros ap_zed.launch`
-
-then run rviz in another terminal and select the stereo_dnn_ros/network/output topic in an image view. As a result, you should see the depth map calculated form the stereo images being displayed.
+Next, we will test the stereo_dnn_ros node to run the Resnet18_2D DNN first with fp16 and then with fp32 along with the ZED camera:
+```
+roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp16.launch
+# and then in a second step:
+roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp32.launch
+```
+then run rviz in another terminal and select the stereo_dnn_ros/network/output topic in an image view. As a result, you should see the depth map calculated form the stereo images being displayed. You will notice the difference in framerate between fp16 and fp32.
 
 ![Depth map from the stereoDNN network in rviz](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-16%2015-57-45.png)
 
