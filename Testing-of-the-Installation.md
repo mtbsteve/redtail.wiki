@@ -134,9 +134,7 @@ First test to make sure everything is working as expected:
 
 All tests should pass (obviously). Then run the sample application for the NVsmall, NVtiny, Resnet18, and Resnet18-2D models:
 ```
-./bin/nvstereo_sample_app_debug nvtiny 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
-
-./bin/nvstereo_sample_app_debug nvsmall 1025 321 ./models/NVSmall/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
+./bin/nvstereo_sample_app_debug nvsmall 513 161 ./models/NVTiny/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
 
 ./bin/nvstereo_sample_app_debug resnet18_2D 513 257 ./models/ResNet-18_2D/TensorRT/trt_weights.bin ./sample_app/data/img_left.png ./sample_app/data/img_right.png ./bin/disp.bin
 ```
