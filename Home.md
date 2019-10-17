@@ -3,8 +3,7 @@ This project contains instructions, code and other artifacts to rebuild the Nvid
 
 This wiki will not cover the build instructions and setup for a drone since this is covered in detail in the original Redtail [wiki](https://github.com/NVIDIA-AI-IOT/redtail/wiki/Skypad-TBS-Discovery-Setup). Focus is on the changes made to make this project run on the Arducopter flightstack and on the Jetpack 4.2.x release.
 
-[The Tarot 650 based copter used for this project](https://github.com/mtbsteve/redtail/blob/master/tools/images/image3.jpeg)
-
+![The Tarot 650 based copter used for this project](https://github.com/mtbsteve/redtail/blob/master/tools/images/image3.jpeg)
 ## Prerequisites
 In order to rebuild the project, the following components are needed:
 - A Jetson TX2 and a small size carrier board, such as the Auvidia J120 to mount the TX2 on a drone
