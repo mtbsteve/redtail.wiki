@@ -72,6 +72,10 @@ Next, we test the px4_controller with the input from the trailnet and YOLO nodes
 
 `roslaunch caffe_ros ap_zed_gscam_trailnet_yolo_robot.launch`
 
+or
+
+`roslaunch caffe_ros ap_zed_ros_trailnet_yolo_robot.launch`
+
 Then, in another window, enter:
 
 `roslaunch px4_controller ap_robot_controller.launch`
