@@ -4,6 +4,8 @@ Prerequisite is to have the Stereolabs SDK installed on your TX2. Therefore foll
 
 This project comes along with the 3D parts needed to build a simple 1-axis [gimbal](https://github.com/mtbsteve/redtail/tree/master/tools/platforms/ZED_Gimbal). One axis is sufficient to level the camera around the nick-axis. We do not need the roll or yaw axis stabilization since we won't create cinema-grade footage anyway and we do want to keep the weight as low as possible.
 
+![The ZED 1 - axis gimbal](https://github.com/mtbsteve/redtail/blob/master/tools/images/image0.jpeg)
+
 For a high performance operation of the DNNs, it is suggested to run the ZED in VGA mode once you have the ZED ROS Wrapper installed (see below). Therefore, edit the file:
 
 `vi $CATKIN_WS/src/zed-ros-wrapper/zed_wrapper/params/common.yaml`
