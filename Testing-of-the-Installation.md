@@ -68,7 +68,35 @@ Next, run the joystick node on the host PC by entering in a terminal window on t
 
 Then, on the TX2, run `rostopic echo /joy` in a terminal window. When you move the joystick controls, you should see the values changing.
 
+Next, we test the px4_controller with the input from the trailnet and YOLO nodes. Therefore, enter in a TX2 terminal: 
 
+`roslaunch caffe_ros ap_zed_gscam_trailnet_yolo_robot.launch`
+
+Then, in another window, enter:
+
+`roslaunch px4_controller ap_robot_controller.launch`
+
+The controller node should subscribe to the trailnet and YLOLO outputs, the Joystick output, and to read Mavlink messages from MAVROS.An example output should look like this:
+```
+.....
+[ INFO] [1571317117.440959837]: Subscribed to /joy topic (joystick)
+[ INFO] [1571317117.447278147]: Subscribed to /trails_dnn/network/output topic (DNN based planner)
+[ INFO] [1571317117.454080392]: Subscribed to /object_dnn/network/output topic (object detection DNN)
+[ INFO] [1571317117.454145896]: Initializing DNN Autopilot...
+[ INFO] [1571317117.454198056]: Waiting for FCU board...
+[ INFO] [1571317117.454234312]: Connected to FCU board.
+[ INFO] [1571317117.454272712]: Getting current pose...
+[ INFO] [1571317122.454323448]: Sending warmup messages...
+[ INFO] [1571317127.454327157]: Switching to GUIDED and arming...
+[ INFO] [1571317132.473552558]: Vehicle armed
+[ INFO] [1571317132.473677966]: Sending takeoff for ArduCopter
+[ INFO] [1571317132.490800956]: PX4Controller is processing requests...
+[ INFO] [1571317132.490895708]: Armed mode.
+[ INFO] [1571317132.491082109]: Switching to Takeoff...
+[ INFO] [1571317132.540895301]: Takeoff mode. Distance to end point = 0.000000
+[ INFO] [1571317132.540987941]: Switching to Navigate. Altitude: 0.000000
+```
+Finally, the copter should switch to GUIDED mode, arm, and the motors should spin for takeoff.
 
 ## Testing of the DNN nodes 
 ### Image Pub Node
