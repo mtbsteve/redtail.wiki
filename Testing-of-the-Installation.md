@@ -42,6 +42,34 @@ You should see the image of the left ZED camera being displayed in QGroundcontro
 
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
+First, test if the MAVROS connection to the Pixhawk FCU is working correctly. Therefore enter in a terminal window on the TX2:
+
+`roslaunch px4_controller ap_mavros_controller.launch`
+
+As a result, you should see something like this:
+```
+....
+[ INFO] [1571316155.497925789]: VER: 1.1: VID/PID:             0000:0000
+[ INFO] [1571316155.497986877]: VER: 1.1: UID:                 0000000000000000
+[ INFO] [1571316164.486519954]: HP: requesting home position
+[ INFO] [1571316164.497373237]: FCU: ArduCopter V3.6.10 (1c04a91e)
+[ INFO] [1571316164.498804309]: FCU: PX4: 1e7ed30b NuttX: 1472b16c
+[ INFO] [1571316164.499838005]: FCU: PX4v3 003E003A 30365119 30393333
+[ INFO] [1571316164.499981237]: FCU: Frame: QUAD
+[ INFO] [1571316169.493229623]: WP: mission received
+[ INFO] [1571316174.486130781]: HP: requesting home position
+[ WARN] [1571316184.060467553]: GP: No GPS fix
+[ INFO] [1571316186.276560104]: PR: parameters list received
+...
+```
+Next, run the joystick node on the host PC by entering in a terminal window on the host PC (see also the install instructions)  
+
+`rosrun joy joy_node _dev/input js0`
+
+Then, on the TX2, run `rostopic echo /joy` in a terminal window. When you move the joystick controls, you should see the values changing.
+
+
+
 ## Testing of the DNN nodes 
 ### Image Pub Node
 This is a test node which can be used instead of a real camera attached. There is one mandatory parameter, `img_path`, which specifies the path to an image or video file. This node supports setting custom frame rates as well as repeating an image indefinitely. The default topic is `/camera/image_raw` which can be changed using the camera_topic parameter.
