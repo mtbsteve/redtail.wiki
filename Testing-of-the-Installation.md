@@ -230,6 +230,6 @@ roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp16.launch
 roslaunch stereo_dnn_ros_rviz ap_debug_viz.launch
 ```
 As a result, you shoud see in rviz on the stereo_dnn_ros_viz/output node the left and right rectified image followed by the depth map and the color-coded confidence map.
-
+![Color-coded confidence map](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-18%2021-14-08.png)
 
 
