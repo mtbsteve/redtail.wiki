@@ -27,7 +27,7 @@ Connect to this WiFi access point using a computer you can SSH to Jetson module 
 ```bash
 $ ssh apysync@10.0.1.128
 ```
-If you are using a Tarot frame, this repo contains the 3D CAD files to build a one-axis gimbal for the ZED Stereo camera.
+Finally, set the TX2 to max power mode with `sudo nvpmodel -m 0` and then run `jetson_clocks`
 
 # Redtail Installation on TX2
 To install Redtail, please follow the steps as described [here](https://github.com/mtbsteve/redtail/blob/master/ros/scripts/ardupilot_jetson_JP42_ros_install.sh).
