@@ -223,4 +223,13 @@ then run rviz in another terminal and select the stereo_dnn_ros/network/output t
 
 ![Depth map from the stereoDNN network in rviz](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-16%2015-57-45.png)
 
+Finally, we want to check the color coded depth map in rviz. Therefore, launch the stereo_dnn_ros_rviz package in addition to the previous step.
+```
+roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp16.launch
+# and then in another terminal window:
+roslaunch stereo_dnn_ros_rviz ap_debug_viz.launch
+```
+As a result, you shoud see in rviz on the stereo_dnn_ros_viz/output node the left and right rectified image followed by the depth map and the color-coded confidence map.
+
+
 
