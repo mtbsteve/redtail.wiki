@@ -43,6 +43,30 @@ Mode = Normal
 Address = 127.0.0.1
 Port = 14855
 ```
+# Stream video from the ROS image nodes
+In order to stream video to your GCS, you may install a ROS image node streamer. I am using the ROS to RTSP streamer from here:
+```
+cd $CATKIN_WS
+git clone https://github.com/CircusMonkey/ros_rtsp.git
+catkin build ros_rtsp
+```
+Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_setup.yaml` and enter the following nodes at the end of the file:
+```
+  stream-zed_camera:
+    type: topic
+    source: /zed/zed_node/left/image_rect_color
+    mountpoint: /zedimage
+    caps: video/x-raw,framerate=10/1,width=640,height=480
+    bitrate: 150
+
+  stream-zed_ros_depth:
+    type: topic
+    source: /zed/zed_node/confidence/confidence_image
+    mountpoint: /zedconf
+    caps: video/x-raw,framerate=10/1,width=640,height=480
+    bitrate: 150
+```
+
 # Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu). For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu).
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
@@ -63,3 +87,5 @@ rostopic echo /joy
 Alternatively, you can install the joystick support in a docker container as described in the original [Nvidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
 
 > **Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
+
+As Ground Control software, you may use Q-GroundControl which runs on Windows, Linux, Android and iOS.
