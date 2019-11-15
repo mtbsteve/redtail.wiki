@@ -66,6 +66,11 @@ Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_se
     caps: video/x-raw,framerate=10/1,width=640,height=480
     bitrate: 150
 ```
+Set the following rtsp pipeline in your ground control station (eg QGC) on your PC or Tablet computer:
+```
+rtsp://10.0.1.128:8554/<your mountpoint>
+```
+For the mountpoint, enter the name you have defined in the `stream_setup.yaml` file above.
 
 # Groundcontrol Station (GCS) Setup
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu). For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu).
