@@ -26,19 +26,14 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 on the host PC as described also in the installation instructions. Select different zed image nodes. Also, activate the zed_node/pose and verify that the direction of the ZED camera is displayed correctly in the rviz main window.
 
 ### Testing of ZED video streaming
-Option 1: GSCAM/UDP
-GSCAM is being used in the original Redtail project. However, for an unknown reason to me, it is not possible to stream gscam via udp in this setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)
-Start gscam as follows:
+Option 1: GSCAM/UDP (Not Recommended)
+**GSCAM is being used in the original Redtail project. However, for an unknown reason to me, it is not possible to stream gscam via udp in their setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)**
+
+If you still want to use it for the monocular trailnet original code, start gscam as follows:
 ```
 rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert"
 ```
 Then start rviz in another terminal window of the TX2. Select the `/camera/image_raw` topic and you should get the unrectified  image of the left side ZED camera displayed. The camera node (gscam) publishes to the `/camera/image_raw` topic using the standard ROS Image message. This is the master source which provides information to other nodes like the TrailNet DNN, and obstacle avoidance.
-
-To test UDP streaming, try in a terminal window on the TX2:
-```
-gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert ! omxh264enc ! video/x-h264, stream-format=byte-stream ! h264parse ! rtph264pay ! udpsink host=10.0.1.111 port=5600
-```
-You should see the image of the left ZED camera being displayed in QGroundcontrol on your host PC.
 
 Option 2: ROS to RTSP
 This is my preferred solution, since you can stream different image nodes in parallel to multiple ground control stations. Therefore please install the ROS to RTSP server as explained in the install section of this wiki.
