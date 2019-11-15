@@ -25,7 +25,9 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 ```
 on the host PC as described also in the installation instructions. Select different zed image nodes. Also, activate the zed_node/pose and verify that the direction of the ZED camera is displayed correctly in the rviz main window.
 
-### Testing of the GSCAM Image node with ZED
+### Testing of ZED video streaming
+Option 1: GSCAM/UDP
+GSCAM is being used in the original Redtail project. However, for an unknown reason to me, it is not possible to stream gscam via udp in this setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)
 Start gscam as follows:
 ```
 rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 video/x-raw, width=3840, height=1080 ! videocrop top=0 left=0 right=1920 bottom=0 ! videoconvert"
@@ -38,7 +40,19 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! video/x-raw, width=3840, height=1080
 ```
 You should see the image of the left ZED camera being displayed in QGroundcontrol on your host PC.
 
-> Note: for an unknown reason to me, it is not possible to stream gscam via udp in this setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. To be further investigated. 
+Option 2: ROS to RTSP
+This is my preferred solution, since you can stream different image nodes in parallel to multiple ground control stations. Therefore please install the ROS to RTSP server as explained in the install section of this wiki.
+
+Then run the stereoDNN ROS node as described below and then start the ROS to RTSP server:
+
+roslaunch ros_rtsp rtsp_streams.launch
+
+On your GCS, enter the following pipeline:
+`rtsp://10.0.1.128:8554/<my mountpoint> # for <my mountpoint> enter one of the defined points in the ros to rtsp config file as described in the install section`
+
+You should see then the video image displayed on your GCS. Here is an example of the zed depth confidence image node displayed in Q-GroundControl on an Android tablet.
+
+![ZED Confidence Map](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot_20191106-131346.png)
 
 ### Testing of MAVROS and communication between drone, TX2 and Arducopter
 
