@@ -26,7 +26,8 @@ $ export ROS_IP=10.0.1.xxx # enter here the IP of your host PC to find out, use 
 on the host PC as described also in the installation instructions. Select different zed image nodes. Also, activate the zed_node/pose and verify that the direction of the ZED camera is displayed correctly in the rviz main window.
 
 ### Testing of ZED video streaming
-Option 1: GSCAM/UDP (Not Recommended)
+_Option 1: GSCAM/UDP (Not Recommended)_
+
 **GSCAM is being used in the original Redtail project. However, for an unknown reason to me, it is not possible to stream gscam via udp in their setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)**
 
 If you still want to use it for the monocular trailnet original code, start gscam as follows:
@@ -35,7 +36,8 @@ rosrun gscam gscam _gscam_config:="v4l2src device=/dev/video0 video/x-raw, width
 ```
 Then start rviz in another terminal window of the TX2. Select the `/camera/image_raw` topic and you should get the unrectified  image of the left side ZED camera displayed. The camera node (gscam) publishes to the `/camera/image_raw` topic using the standard ROS Image message. This is the master source which provides information to other nodes like the TrailNet DNN, and obstacle avoidance.
 
-Option 2: ROS to RTSP
+_Option 2: ROS to RTSP_
+
 This is my preferred solution, since you can stream different image nodes in parallel to multiple ground control stations. Therefore please install the ROS to RTSP server as explained in the install section of this wiki.
 
 Then run the stereoDNN ROS node as described below and then start the ROS to RTSP server:
