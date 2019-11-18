@@ -42,7 +42,7 @@ This is my preferred solution, since you can stream different image nodes in par
 
 Then run the stereoDNN ROS node as described below and then start the ROS to RTSP server:
 
-roslaunch ros_rtsp rtsp_streams.launch
+`roslaunch ros_rtsp rtsp_streams.launch`
 
 On your GCS, enter the following pipeline:
 `rtsp://10.0.1.128:8554/<my mountpoint> # for <my mountpoint> enter one of the defined points in the ros to rtsp config file as described in the install section`
@@ -234,7 +234,7 @@ then run rviz in another terminal and select the stereo_dnn_ros/network/output t
 
 ![Depth map from the stereoDNN network in rviz](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-16%2015-57-45.png)
 
-Finally, we want to check the color coded depth map in rviz. Therefore, launch the stereo_dnn_ros_rviz package in addition to the previous step.
+Finally, we want to check the color coded depth map in rviz. Therefore, launch the stereo_dnn_ros_viz package in addition to the previous step.
 ```
 roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp16.launch
 # and then in another terminal window:
@@ -242,5 +242,27 @@ roslaunch stereo_dnn_ros_viz ap_debug_viz.launch
 ```
 As a result, you shoud see in rviz on the `stereo_dnn_ros_viz/output` node the left and right rectified image followed by the depth map and the color-coded confidence map.
 ![Color-coded confidence map](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot%20from%202019-10-18%2021-14-08.png)
+
+## ZED Image and Video Recording
+In order to create images and to record the video stream from one of the ZED nodes you may use the following commands. First, start the stereoDNN nodes:
+```
+roslaunch stereo_dnn_ros ap_zed_resnet18_2D_fp16.launch
+# and then in another terminal window:
+roslaunch stereo_dnn_ros_viz ap_debug_viz.launch
+# Then launch the ROS image_viewer for each node you want to record
+```
+### Image recording
+Launch the ROS image_viewer for each node you want to record in a terminal window:
+```
+# Take images from the colored depth map output
+rosrun image_view image_saver image:=/stereo_dnn_ros_viz/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/col_depth%04i.jpg __name:=depth_color_image_saver &
+# Take images from the rectified left camera stream
+rosrun image_view image_saver image:=/zed/zed_node/left/image_rect_color _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/left%04i.jpg __name:=zed_image_saver &
+# Take images from depth map
+rosrun image_view image_saver image:=/stereo_dnn_ros/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/depth%04i.jpg __name:=depth_image_saver &
+
+```
+
+
 
 
