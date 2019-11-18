@@ -271,9 +271,9 @@ rosservice call /depth_color_image_saver/save
 ### Video Recording
 For video recording, use the following ROS services in a terminal window:
 ```
-# record the colored depth stream to file:
+# record the left zed camera stream to file:
 rosrun image_view video_recorder image:=/zed/zed_node/left/image_rect_color _filename:=$HOME/dflogger/dataflash/zed_video/zed_video.avi _codec:="I420"
-# record the left camera stream to file:
-rosrun image_view video_recorder image:=/zed/zed_node/left/image_rect_color _filename:=$HOME/dflogger/dataflash/zed_video/zed_video.avi _max_depth_range:="0" _fps:="30" _codec:="I420"
+# record the colored stereo depth stream to file:
+rosrun image_view video_recorder image:=/stereo_dnn_ros_viz/output/ _filename:=$HOME/dflogger/dataflash/zed_video/zed_depth_video.avi _codec:="I420"
 ```
-You need to press CTRL-C in order to stop recording.
+You need to press CTRL-C in order to stop recording. The video files are stored on the sd card of the TX2 (assuming the apsync configuration for the dataflash logger is configured accordingly).
