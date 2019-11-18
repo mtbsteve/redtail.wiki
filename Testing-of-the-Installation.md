@@ -259,7 +259,7 @@ rosrun image_view image_saver image:=/stereo_dnn_ros_viz/output _save_all_image:
 # Take images from the rectified left camera stream
 rosrun image_view image_saver image:=/zed/zed_node/left/image_rect_color _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/left%04i.jpg __name:=zed_image_saver &
 # Take images from depth map
-rosrun image_view image_saver image:=/stereo_dnn_ros/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/depth%04i.jpg __name:=depth_image_saver &
+rosrun image_view image_saver image:=/stereo_dnn_ros/network/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/depth%04i.jpg __name:=depth_image_saver &
 
 ```
 
