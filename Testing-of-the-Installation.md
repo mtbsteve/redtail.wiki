@@ -254,15 +254,26 @@ roslaunch stereo_dnn_ros_viz ap_debug_viz.launch
 ### Image recording
 Launch the ROS image_viewer for each node you want to record in a terminal window:
 ```
-# Take images from the colored depth map output
+# Start image_view to take images from the colored depth map output
 rosrun image_view image_saver image:=/stereo_dnn_ros_viz/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/col_depth%04i.jpg __name:=depth_color_image_saver &
-# Take images from the rectified left camera stream
+#Start image_view to take images from the rectified left camera stream
 rosrun image_view image_saver image:=/zed/zed_node/left/image_rect_color _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/left%04i.jpg __name:=zed_image_saver &
-# Take images from depth map
-rosrun image_view image_saver image:=/stereo_dnn_ros/network/output _save_all_image:=false _filename_format:=$HOME/dflogger/dataflash/zed_image/depth%04i.jpg __name:=depth_image_saver &
-
 ```
+The image path in the example above points to the SD card as it was configured in apsync to record the dataflash logs. 
 
-
-
-
+To take an image, call the corresponding rosservice in another terminal window:
+```
+# Takes the left camera picture:
+rosservice call /zed_image_saver/save
+# Takes an image of the depth_color map
+rosservice call /depth_color_image_saver/save
+```
+### Video Recording
+For video recording, use the following ROS services in a terminal window:
+```
+# record the colored depth stream to file:
+rosrun image_view video_recorder image:=/zed/zed_node/left/image_rect_color _filename:=$HOME/dflogger/dataflash/zed_video/zed_video.avi _codec:="I420"
+# record the left camera stream to file:
+rosrun image_view video_recorder image:=/zed/zed_node/left/image_rect_color _filename:=$HOME/dflogger/dataflash/zed_video/zed_video.avi _max_depth_range:="0" _fps:="30" _codec:="I420"
+```
+You need to press CTRL-C in order to stop recording.
