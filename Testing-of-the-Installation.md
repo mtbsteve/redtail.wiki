@@ -93,23 +93,59 @@ Then, in another window, enter:
 
 The controller node should subscribe to the trailnet and YLOLO outputs, the Joystick output, and to read Mavlink messages from MAVROS.An example output should look like this:
 ```
-.....
-[ INFO] [1571317117.440959837]: Subscribed to /joy topic (joystick)
-[ INFO] [1571317117.447278147]: Subscribed to /trails_dnn/network/output topic (DNN based planner)
-[ INFO] [1571317117.454080392]: Subscribed to /object_dnn/network/output topic (object detection DNN)
-[ INFO] [1571317117.454145896]: Initializing DNN Autopilot...
-[ INFO] [1571317117.454198056]: Waiting for FCU board...
-[ INFO] [1571317117.454234312]: Connected to FCU board.
-[ INFO] [1571317117.454272712]: Getting current pose...
-[ INFO] [1571317122.454323448]: Sending warmup messages...
-[ INFO] [1571317127.454327157]: Switching to GUIDED and arming...
-[ INFO] [1571317132.473552558]: Vehicle armed
-[ INFO] [1571317132.473677966]: Sending takeoff for ArduCopter
-[ INFO] [1571317132.490800956]: PX4Controller is processing requests...
-[ INFO] [1571317132.490895708]: Armed mode.
-[ INFO] [1571317132.491082109]: Switching to Takeoff...
-[ INFO] [1571317132.540895301]: Takeoff mode. Distance to end point = 0.000000
-[ INFO] [1571317132.540987941]: Switching to Navigate. Altitude: 0.000000
+Done checking log file disk usage. Usage is <1GB.
+
+started roslaunch server http://10.0.1.128:46813/
+
+SUMMARY
+========
+
+PARAMETERS
+ * /ardupilot_controller/altitude_gain: 0.0
+ * /ardupilot_controller/dnn_lateralcorr_angle: 10.0
+ * /ardupilot_controller/dnn_turn_angle: 10.0
+ * /ardupilot_controller/joy_type: shield
+ * /ardupilot_controller/linear_speed: 1.0
+ * /ardupilot_controller/vehicle_type: ardupilot
+ * /rosdistro: melodic
+ * /rosversion: 1.14.3
+
+NODES
+  /
+    ardupilot_controller (px4_controller/px4_controller_node)
+
+ROS_MASTER_URI=http://localhost:11311
+
+process[ardupilot_controller-1]: started with pid [16209]
+[ INFO] [1576083856.194255371]: Starting px4_controller ROS node...
+[ INFO] [1576083856.206994769]: Initializing DNN Autopilot...
+[ INFO] [1576083856.261787842]: ROS spin rate                 : 20.0 Hz
+[ INFO] [1576083856.262044627]: Vehicle type                  : ardupilot
+[ INFO] [1576083856.262254087]: Joystick type                 : shield
+[ INFO] [1576083856.262329090]: ROS command queue size        : 5
+[ INFO] [1576083856.262385471]: Linear speed                  : 1.0 m/s
+[ INFO] [1576083856.262435708]: Altitude gain                 : 0.0 m
+[ INFO] [1576083856.262808133]: DNN control class count       : 6
+[ INFO] [1576083856.262939422]: DNN turn angle (0..90 deg)    : 10.0 deg
+[ INFO] [1576083856.263364100]: DNN lat corr angle (0..90 deg): 10.0 deg
+[ INFO] [1576083856.263804010]: Direction filter innov coeff  : 1.00
+[ INFO] [1576083856.264324939]: Object detection limit        : -1.00
+[ INFO] [1576083856.320550535]: Subscribed to /joy topic (joystick)
+[ INFO] [1576083856.330410297]: Subscribed to /trails_dnn/network/output topic (DNN based planner)
+[ INFO] [1576083856.347810344]: Subscribed to /object_dnn/network/output topic (object detection DNN)
+[ INFO] [1576083856.348061401]: Initializing DNN Autopilot...
+[ INFO] [1576083856.348260205]: Waiting for FCU board...
+[ INFO] [1576083856.348404772]: Connected to FCU board.
+[ INFO] [1576083856.348601912]: Getting current pose...
+[ INFO] [1576083861.348439686]: Sending warmup messages...
+[ INFO] [1576083866.348454716]: Switching to GUIDED and arming...
+[ INFO] [1576083871.370646084]: Vehicle armed
+[ INFO] [1576083871.370827833]: Sending takeoff for ArduCopter
+[ INFO] [1576083871.383868262]: PX4Controller is processing requests...
+[ INFO] [1576083871.384045179]: Armed mode.
+[ INFO] [1576083871.384897482]: Switching to Takeoff...
+[ INFO] [1576083871.433988749]: Takeoff mode. Distance to end point = 0.000000
+[ INFO] [1576083871.434341881]: Switching to Navigate. Altitude: 0.000000
 ```
 Finally, the copter should switch to GUIDED mode, arm, and the motors should spin for takeoff.
 
