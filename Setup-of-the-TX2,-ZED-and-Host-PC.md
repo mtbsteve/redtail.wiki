@@ -43,6 +43,16 @@ Mode = Normal
 Address = 127.0.0.1
 Port = 14855
 ```
+# Optional: YOLO object detection
+In addition to the trail detection and follow capability of the original Redtail project, you may add a ROS node for a YOLO (You Only Look Once). Therefore, install darknet and the corresponding ROS wrapper:
+```
+cd $CATKIN_WS/src
+git clone --recursive https://github.com/leggedrobotics/darknet_ros.git
+cd ..
+catkin build darknet_ros -DCMAKE_BUILD_TYPE=Release
+```
+Edit the `darknet_ros/darknet_ros/config/ros.yaml` file and insert the corresponding zed image node. You may also disable the `image_view` output by setting `enable_opencv: false`. The video stream of the ZED overlayed with the bounding boxes for the identified objects can be visualized by subscribing to `/darknet_ros/detection_image`
+
 # Stream video from the ROS image nodes
 In order to stream video to your GCS, you may install a ROS image node streamer. I am using the ROS to RTSP streamer from here:
 ```
@@ -50,21 +60,28 @@ cd $CATKIN_WS
 git clone https://github.com/CircusMonkey/ros_rtsp.git
 catkin build ros_rtsp
 ```
-Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_setup.yaml` and enter the following nodes at the end of the file:
+Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_setup.yaml` and enter the following nodes (example) at the end of the file:
 ```
   stream-zed_camera:
     type: topic
     source: /zed/zed_node/left/image_rect_color
     mountpoint: /zedimage
     caps: video/x-raw,framerate=10/1,width=640,height=480
-    bitrate: 150
+    bitrate: 100
 
   stream-zed_ros_depth:
     type: topic
     source: /zed/zed_node/confidence/confidence_image
     mountpoint: /zedconf
     caps: video/x-raw,framerate=10/1,width=640,height=480
-    bitrate: 150
+    bitrate: 100
+
+  stream-zed_ros_yolo:
+    type: topic
+    source: /darknet_ros/detection_image
+    mountpoint: /zedyolo
+    caps: video/x-raw,framerate=10/1,width=640,height=480
+    bitrate: 100
 ```
 Set the following rtsp pipeline in your ground control station (eg QGC) on your PC or Tablet computer:
 ```
