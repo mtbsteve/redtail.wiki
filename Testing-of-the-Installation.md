@@ -28,7 +28,7 @@ on the host PC as described also in the installation instructions. Select differ
 ### Testing of ZED video streaming
 _Option 1: GSCAM/UDP (Not Recommended)_
 
-**GSCAM is being used in the original Redtail project. However, for an unknown reason to me, it is not possible to stream gscam via udp in their setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)**
+**GSCAM is being used in the original Redtail project. However, it is not possible to stream gscam via udp in their setup nor by using 2 sinks (UDP H.264 streaming + ROS topic) in parallel. Apparently its an issue with Jetpack 4.2.x and the underlying ROS Melodic gscam / gstreamer version. (To be further investigated)**
 
 If you still want to use it for the monocular trailnet original code, start gscam as follows:
 ```
@@ -229,6 +229,19 @@ You may also try trailnet on the gscam node or zed-ros-wrapper node:
 `rostopic echo /trails_dnn/network/output`
 
 The output should be similar to the trailnet test section above but the values should change when you move the camera.
+
+The YOLO implementation as part of trailnet is pretty basic. It allows to detect certain object classes such as "Person" and then would initiate a stop command to the drone once the object has a defined aspect/height ratio.
+
+### Darknet-YOLO
+An alternative to display the recognized objects as a dedicated ROS image node, you may use the Darknet-YOLO implementation. Once installed as described in the Installation chapter of this wiki, you can launch it by entering
+```
+roslaunch zed_wrapper zed.launch
+# followed by 
+roslaunch darknet_ros darknet_ros.launch 
+```
+The video stream of the ZED overlayed with the bounding boxes for the identified objects can be visualized by subscribing to /darknet_ros/detection_image either in rviz or as RTSP stream by using the ROS to RTSP service as described above.
+
+![YOLO Object recognition displayed in Solex](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot_20200118-153618.png)
 
 ### stereoDNN Node
 While caffe_ros is expecting a monocular camera input, the stereoDNN node allows the processing of stereographic images for depth sensing. As a first step, test whether the different DNN models are working correctly. 
