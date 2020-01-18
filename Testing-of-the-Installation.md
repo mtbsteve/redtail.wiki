@@ -241,7 +241,7 @@ roslaunch darknet_ros darknet_ros.launch
 ```
 The video stream of the ZED overlayed with the bounding boxes for the identified objects can be visualized by subscribing to /darknet_ros/detection_image either in rviz or as RTSP stream by using the ROS to RTSP service as described above.
 
-![YOLO Object recognition displayed in Solex](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot_20200118-153618.png)
+![YOLO Object recognition displayed in Solex](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot_20191215-174730.png)
 
 ### stereoDNN Node
 While caffe_ros is expecting a monocular camera input, the stereoDNN node allows the processing of stereographic images for depth sensing. As a first step, test whether the different DNN models are working correctly. 
