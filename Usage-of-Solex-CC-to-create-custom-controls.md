@@ -25,7 +25,7 @@ Note that it is possible to take a picture during video recording in parallel.
 
 ![image](https://github.com/mtbsteve/redtail/blob/master/tools/images/Screenshot_20200118-153618.png)
 
-With the image selector, you can choose between:
+With the image node selector, you can choose between:
 
 - The rectified video image
 - Depth confidence map
