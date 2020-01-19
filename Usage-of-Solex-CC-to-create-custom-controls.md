@@ -1,9 +1,9 @@
 ### Introduction
-Within the original Redtail project, it was required to carry a laptop with a remote connection to the TX2 to start, stop and to control the ROS nodes. With Solex [link to Google Play store](https://play.google.com/store/apps/details?id=com.fognl.solex&hl=en) and its extension toolkit Solex-CC it is easily possible to build the required extensions and menus to control the ROS nodes and to launch the drone so that a laptop is (almost) no longer required. Solex runs on Android devices. Note that Solex needs to be purchased from the Google Play store.
+Within the original Redtail project, it was required to carry a laptop with a remote connection to the TX2 to start, stop and to control the ROS nodes. With Solex [Google Play store](https://play.google.com/store/apps/details?id=com.fognl.solex&hl=en) and its extension framework Solex-CC it is easily possible to build the required extensions and menus to control the ROS nodes and to launch the drone so that a laptop is (almost) no longer required. Note that Solex needs to be purchased from the Google Play store.
 
 This repository includes the workers for the start menu, the ZED camera control and to launch the drone with the px4 controller via MAVROS.
 
-To install, copy the workers into the Solex-CC workers directory and follow the instructions of Solex-CC.
+To install, copy the [workers](https://github.com/mtbsteve/redtail/tree/master/tools/solexcc_workers) into the Solex-CC workers directory and follow the instructions of Solex-CC to deploy them.
 
 ## Start Menu Worker
 This worker allows to launch and shutdown of:
@@ -35,3 +35,8 @@ With the image selector, you can choose between:
 For the full 4 frame view the stereoDNN node must be up and running.
 
 ![image](https://github.com/mtbsteve/redtail/blob/master/tools/images/col_depth0002.jpg)
+
+## Launch Drone Worker
+On the bottom of the flight screen you will find a red "Launch Drone on Trailnet" button. By pressing this button, the px4 controller ROS node will be launched, the results of trailnet DNN analyzed, and the corrresponding autonomous steering actions transmitted via MAVROS to the flight controller.
+
+Pressing the button agail will cancel that node, the drone will return to AltHold mode and control is given back to RC.
