@@ -124,4 +124,4 @@ To test if the joystick is operating correctly with ROS and communicating with t
 roscore &
 rostopic echo /joy
 ```
-![https://github.com/mtbsteve/ROSJoyController/blob/master/Art/IMG_7374.jpg](Image)
+![ROS Joy Controller App](https://github.com/mtbsteve/redtail/blob/master/tools/images/IMG_7374.jpg)
