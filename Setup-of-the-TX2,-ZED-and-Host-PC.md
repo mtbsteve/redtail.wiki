@@ -90,6 +90,7 @@ rtsp://10.0.1.128:8554/<your mountpoint>
 For the mountpoint, enter the name you have defined in the `stream_setup.yaml` file above.
 
 # Groundcontrol Station (GCS) Setup
+## Using a PC/Laptop as GCS
 First, install ROS on your PC. For Ubuntu 16.04 (Xenial) install ROS Kinetic Desktop. For instructions see [here](http://wiki.ros.org/kinetic/Installation/Ubuntu). For Ubuntu 18.04, install ROS Melodic Desktop, see [here](http://wiki.ros.org/melodic/Installation/Ubuntu).
 Then install the required joystick driver for your ROS version (kinetic or melodic): http://wiki.ros.org/joy and test if it works as described [here](http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick).
 You need to set the following environment variables and add them to your `.bashrc`.
@@ -108,6 +109,19 @@ rostopic echo /joy
 ```
 Alternatively, you can install the joystick support in a docker container as described in the original [Nvidia Redtail project](https://github.com/NVIDIA-AI-IOT/redtail/wiki/GCSSetup) on your host PC.
 
-> **Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running. Therefore I recommend to connect the joystick to the host PC as described above.
+> **Note:** It seems that Jetpack 4.2.x has an [issue](https://github.com/ros-drivers/joystick_drivers/issues/138) with the ROS joystick drivers. I was not able to get it running.
 
 As Ground Control software, you may use Q-GroundControl which runs on Windows, Linux, Android and iOS.
+
+## Use an Android device as GCS
+Once you have set up and tested everything, you may use an Android device as GCS. Benefit is you do not need to carry a laptop around. As GCS, you may use QGroundControl or Solex.
+Both apps can be found on GooglePlay. While QGroundControl can be downloaded for free, I strongly recommend Solex since it provides all the means to embed the various ROS controls to start/stop nodes, to control cameras, and to handle joystick input. See chapter [Usage of SolexCC](https://github.com/mtbsteve/redtail/wiki/Usage-of-Solex-CC-to-create-custom-controls) on how Solex can be used in this project.
+
+# Joystick control
+In order to use the joystick or gamepad as a ROS joystick input device from your tablet instead from a Laptop or PC, you can use this app: https://github.com/mtbsteve/ROSJoyController
+To test if the joystick is operating correctly with ROS and communicating with the ROS master on the TX2: execute the following commands in a terminal window on the TX2:
+```
+roscore &
+rostopic echo /joy
+```
+![https://github.com/mtbsteve/ROSJoyController/blob/master/Art/IMG_7374.jpg](Image)
