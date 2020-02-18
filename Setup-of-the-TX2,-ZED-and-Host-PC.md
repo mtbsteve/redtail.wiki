@@ -118,10 +118,19 @@ Once you have set up and tested everything, you may use an Android device as GCS
 Both apps can be found on GooglePlay. While QGroundControl can be downloaded for free, I strongly recommend Solex since it provides all the means to embed the various ROS controls to start/stop nodes, to control cameras, and to handle joystick input. See chapter [Usage of SolexCC](https://github.com/mtbsteve/redtail/wiki/Usage-of-Solex-CC-to-create-custom-controls) on how Solex can be used in this project.
 
 # Joystick control
-In order to use the joystick or gamepad as a ROS joystick input device from your tablet instead from a Laptop or PC, you can use this app: https://github.com/mtbsteve/ROSJoyController
+## Control with the ROS Joystick Controller app
+In order to use the joystick or gamepad as a ROS joystick input device from your tablet instead from a Laptop or PC, you can use this app: https://github.com/mtbsteve/ROSJoyController. Please follow the instructions to install the app on your Android device.
+
+On the TX2, you need to install the rosbridge server:
+```
+sudo apt-get install ros-melodic-rosbridge-server
+```
 To test if the joystick is operating correctly with ROS and communicating with the ROS master on the TX2: execute the following commands in a terminal window on the TX2:
 ```
-roscore &
+roslaunch rosbridge_server rosbridge_websocket.launch &
 rostopic echo /joy
 ```
 ![ROS Joy Controller App](https://github.com/mtbsteve/redtail/blob/master/tools/images/IMG_7374.jpg)
+
+## Use Solex-CC as joystick controller
+TBD
