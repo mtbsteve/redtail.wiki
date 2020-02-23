@@ -73,17 +73,18 @@ As a result, you should see something like this:
 [ INFO] [1571316186.276560104]: PR: parameters list received
 ...
 ```
-Test the joystick node
-**Option 1 - joystick connected to the GCS PC:**
+**Test the joystick node**
+
+_Option 1 - joystick connected to the GCS PC:_
 Enter in a terminal window on the host PC (see also the install instructions)  
 `rosrun joy joy_node _dev/input js0`
 
 Then, on the TX2, run `rostopic echo /joy` in a terminal window. When you move the joystick controls, you should see the values changing.
 
-**Option 2 - usage of the ROS Joy Controller app:**
+_Option 2 - usage of the ROS Joy Controller app:_
 Launch app, ensure you have entered the correct ROS_IP under ROS settings, and then on the TX2, run `rostopic echo /joy` in a terminal window. When you move the joystick controls, you should see the values changing.
 
-**Option 3 - usage of the joystick controller in Solex:**
+_Option 3 - usage of the joystick controller in Solex:_
 Launch Solex, ensure that Solex-CC is enabled and the joystick worker is loaded. Then, on the TX2, run `rostopic echo /joy` in a terminal window. When you move the joystick controls, you should see the values changing.
 
 Next, we test the px4_controller with the input from the trailnet and YOLO nodes. Therefore, enter in a TX2 terminal: 
