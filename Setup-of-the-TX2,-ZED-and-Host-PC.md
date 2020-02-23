@@ -135,9 +135,12 @@ rostopic echo /joy
 ## Use Solex-CC as joystick controller
 Another way, and actually my preferred method, is to use Solex-CC built-in functionality for joystick control. Therefore you need to install rosnodejs via npm.
 > **Note:** There is a known incompatibility between npm and ROS. Once you install ROS, it automatically deinstalls npm, and vice versa due to an incompatibility in libssl1.0 which is being used by both packages.
+
 Workaround: 
+```
 sudo apt-get install nodejs-dev node-gyp libssl1.0-dev
-then:
 sudo apt-get install npm
-then reinstall ROS (melodic):
+npm install rosnodejs
+# then reinstall ROS (melodic):
 sudo apt install ros-melodic-desktop
+```
