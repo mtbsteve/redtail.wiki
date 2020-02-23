@@ -73,7 +73,6 @@ As a result, you should see something like this:
 [ INFO] [1571316186.276560104]: PR: parameters list received
 ...
 ```
-
 > Note: there is a defect in MAVROS which results in a stream of timesync issues: "
 `TM : RTT too high for timesync"`.
 
@@ -81,7 +80,7 @@ Workaround:
 set timesync rate in file /opt/ros/melodic/share/mavros/launch/apm_config.yaml to:
 ```
 timesync_rate: 0 # TIMESYNC rate in Hertz (10.0 is default, feature disabled if 0.0)
-´´´
+```
 
 **Test the joystick node**
 
