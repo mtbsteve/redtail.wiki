@@ -142,5 +142,5 @@ sudo apt-get install nodejs-dev node-gyp libssl1.0-dev
 sudo apt-get install npm
 npm install rosnodejs
 # then reinstall ROS (melodic):
-sudo apt install ros-melodic-desktop
+sudo apt install ros-melodic-desktop # you need to reinstall all needed ROS packages!
 ```
