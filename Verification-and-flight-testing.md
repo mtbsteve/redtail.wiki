@@ -12,7 +12,7 @@ When everything works as expected, connect the TX2 and ZED camera and continue w
 First, dry-run all required steps to launch the different DNNs and services. Checkout the following video which explains all necessary steps.
 
 [Video](https://youtu.be/0mzuSL52k0s)
-![Video Redtail](https://youtu.be/0mzuSL52k0s)
+<iframe width="560" height="315" src="https://www.youtube.com/embed/6n0QFqjyUk8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Optional: GSC Control with Solex-CC
 If you are using Solex as your GCS, you may handle all ROS nodes, DNNs, and video directly from he Solex App.
