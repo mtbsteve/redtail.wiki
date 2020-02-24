@@ -12,6 +12,10 @@ When the examples run fine, proceed with testing the ZED ROS wrapper as describe
 To verify the correct apsync installation and operation, please follow the test script [here](https://github.com/mtbsteve/companion/blob/master/Nvidia_JTX2_JP42/Ubuntu/TX2-testing.txt). Then proceed to the next step.
 
 ## ROS Node Testing
+The following image visualizes the different ROS nodes, topics and data flows in rqt_graph.
+
+![rqt_graph](https://github.com/mtbsteve/redtail/blob/master/tools/images/rosgraph.png)
+
 ### ZED ROS Image Node
 Open a terminal window on the TX2 and enter:
 ```
