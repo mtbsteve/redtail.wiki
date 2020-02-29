@@ -20,3 +20,5 @@ The following video shows the necessary steps and expected results.
 [Video Solex](https://youtu.be/6n0QFqjyUk8)
 
 ## First Flight 
+See video here:
+[Flying](https://youtu.be/aiHJ1yuJRVU)
