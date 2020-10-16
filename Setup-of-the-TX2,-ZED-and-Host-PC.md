@@ -43,7 +43,9 @@ Mode = Normal
 Address = 127.0.0.1
 Port = 14855
 ```
-# Optional: YOLO object detection
+# Optional: YOLO object detection (does not work with OpenCV 4.x)
+> With Jetpack 4.3, OpenCV 4.0 is included wich is not supported by ROS and the YOLO implementation
+
 In addition to the trail detection and follow capability of the original Redtail project, you may add a ROS node for a YOLO (You Only Look Once). Therefore, install darknet and the corresponding ROS wrapper:
 ```
 cd $CATKIN_WS/src
@@ -60,6 +62,8 @@ cd $CATKIN_WS
 git clone https://github.com/CircusMonkey/ros_rtsp.git
 catkin build ros_rtsp
 ```
+Before you build the project, please replace the `image2rtsp.cpp` source file with the version included in the `redtail/tools/ros2rtsp_patches` directory. This patch includes the required changes to the gstreamer pipeline to display the video stream on all rtsp players correctly.
+
 Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_setup.yaml` and enter the following nodes (example) at the end of the file:
 ```
   stream-zed_camera:
@@ -73,13 +77,6 @@ Edit the configuration file located at `$CATKIN_WS/src/ros_rtsp/config/stream_se
     type: topic
     source: /zed/zed_node/confidence/confidence_image
     mountpoint: /zedconf
-    caps: video/x-raw,framerate=10/1,width=640,height=480
-    bitrate: 100
-
-  stream-zed_ros_yolo:
-    type: topic
-    source: /darknet_ros/detection_image
-    mountpoint: /zedyolo
     caps: video/x-raw,framerate=10/1,width=640,height=480
     bitrate: 100
 ```
